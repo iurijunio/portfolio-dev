@@ -9,6 +9,20 @@
       content="Portfólio de desenvolvedor frontend sênior: perfil, terminal interativo, mensagens e projetos."
     />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      try {
+        var storedTheme = localStorage.getItem('portfolio:theme')
+        if (storedTheme === 'light' || storedTheme === 'dark') {
+          document.documentElement.dataset.theme = storedTheme
+        } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+          document.documentElement.dataset.theme = 'light'
+        } else {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch {
+        document.documentElement.dataset.theme = 'dark'
+      }
+    </script>
     <title>Portfólio · Frontend Sênior</title>
   </head>
   <body>

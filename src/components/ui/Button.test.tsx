@@ -10,22 +10,22 @@ describe('Button', () => {
 
   it('supports primary variant (default)', () => {
     render(
-      <Button variant="primary" data-testid="btn">
+      <Button $variant="primary" data-testid="btn">
         Primary
       </Button>,
     )
     const btn = screen.getByTestId('btn')
-    expect(btn).toHaveAttribute('variant', 'primary')
+    expect(btn).toHaveAttribute('$variant', 'primary')
   })
 
   it('supports secondary variant', () => {
     render(
-      <Button variant="secondary" data-testid="btn">
+      <Button $variant="secondary" data-testid="btn">
         Secondary
       </Button>,
     )
     const btn = screen.getByTestId('btn')
-    expect(btn).toHaveAttribute('variant', 'secondary')
+    expect(btn).toHaveAttribute('$variant', 'secondary')
   })
 
   it('handles disabled state', () => {

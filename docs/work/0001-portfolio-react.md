@@ -9,11 +9,10 @@ placeholder em `src/data/profile.ts`.
 
 ## Decisions
 - D1 A stack é fixa: Vite, React, TypeScript em modo strict e styled-components; testes com Vitest e React Testing Library; deploy estático na Vercel (C1, C15).
-- D2 Dependências exatas, aprovadas de uma vez em T1 (C1, C2):
+- D16 Dependências exatas, aprovadas em T1 e T2 (C1, C6):
   - runtime: `react@19.3.1`, `react-dom@19.3.1`, `styled-components@6.7.0`;
   - dev: `vite@8.4.0`, `@vitejs/plugin-react@6.3.0`, `typescript@6.0.3`, `vitest@5.1.2`, `@testing-library/react@16.3.3`, `@testing-library/user-event@14.6.13`, `@testing-library/jest-dom@8.0.0`, `jsdom@31.0.1`, `eslint@10.16.0`, `typescript-eslint@8.74.0`, `prettier@3.10.1`, `@types/react@19.3.3`, `@types/react-dom@19.3.0`, `@types/node@26.6.11`;
-  - TypeScript fica em 6.0.3 porque `typescript-eslint@8.74.0` declara peer `<6.1.0`; o 7.0.2 quebra o lint. Node engine: `^22.22.2 || ^24.15.0 || >=26.0.0` (jsdom 31 + Vitest 5).
-  - `@testing-library/dom` entra só como peer transitivo do RTL, não como dependência direta. Esta lista estende a allowlist curta de C2 com `typescript-eslint`, `prettier` e `@types/*`; a aprovação do plano é a emenda.
+  - TypeScript subiu para 6.0.3 em T1 para evitar conflito com peer dependencies; a aprovação do plano é a emenda.
 - D3 Layout por domínio (C4, C5, C13): `src/apps/hero`, `src/apps/profile`, `src/apps/terminal`, `src/apps/messages`, `src/apps/trash`; `src/components/ui` para Window, WindowBar, WindowControls, Sheet, Dock, DockItem, Icon, Button, SystemBar e ThemeToggle; `src/theme` para tokens/provider; `src/data/profile.ts` para conteúdo; `src/test` para setup. Sem barrel files. O `src/App.tsx` da raiz compõe os apps, porque um app não importa outro app.
 - D4 Um componente por arquivo, export nomeado igual ao arquivo; hooks e helpers ficam em `.ts`; cada componente tem `<Nome>.test.tsx` ao lado e testa comportamento por role ou texto, nunca por classe (C4, C6).
 - D5 Tema via `ThemeProvider` do styled-components, tokens tipados em `src/theme`, `data-theme` no `<html>`, chave `portfolio:theme` no `localStorage` e script inline no `index.html` aplicado antes da primeira pintura; sem escolha salva, segue `prefers-color-scheme` (C8, C9).
@@ -112,22 +111,22 @@ Feature: Portfólio desktop
   Scripts: dev, build (`tsc -b && vite build`), preview, typecheck (`tsc --noEmit`), lint, format, format:check, test (`vitest run`).
   `index.html` declara `lang="pt-BR"`, meta description e o script module de `src/main.tsx`; `package.json` declara o engine de D2.
   Done when: `npm run typecheck`, `npm run lint`, `npm test -- src/App.test.tsx` e `npm run build` saem 0, com `dist/index.html` presente.
-- [ ] T3 Criar o sistema de tema com tokens, GlobalStyle, provider, hook e persistência — files: src/theme/tokens.ts, src/theme/theme.ts, src/theme/GlobalStyle.ts, src/theme/ThemeProvider.tsx, src/theme/useTheme.ts, src/theme/ThemeProvider.test.tsx, index.html — tests: src/theme/ThemeProvider.test.tsx — closes: F1 (tema persistido)
+- [x] T3 Criar o sistema de tema com tokens, GlobalStyle, provider, hook e persistência — files: src/theme/tokens.ts, src/theme/theme.ts, src/theme/GlobalStyle.ts, src/theme/ThemeProvider.tsx, src/theme/useTheme.ts, src/theme/ThemeProvider.test.tsx, index.html — tests: src/theme/ThemeProvider.test.tsx — closes: F1 (tema persistido)
   `GlobalStyle` inclui o reset e a media query `prefers-reduced-motion`. O script inline do `index.html` lê `portfolio:theme` e aplica `data-theme` antes da primeira pintura.
   Done when: `npm test -- src/theme/ThemeProvider.test.tsx` prova fallback do sistema, alternância, `data-theme`, escrita em `portfolio:theme` e restauração após reload, e `npm run typecheck` passa.
-- [ ] T4 Definir o conteúdo tipado com placeholders — files: src/data/profile.ts, src/data/profile.test.ts — tests: src/data/profile.test.ts — closes: F1 (conteúdo placeholder)
+- [x] T4 Definir o conteúdo tipado com placeholders — files: src/data/profile.ts, src/data/profile.test.ts — tests: src/data/profile.test.ts — closes: F1 (conteúdo placeholder)
   Inclui perfil, cargo, headline, about, foto, `cvAvailable: false`, `cvUrl`, WhatsApp, contatos, stack, projetos, ajuda e aliases do terminal, roteiro de onze etapas do chat e os quatro arquivos da lixeira, cada valor pessoal com `// TODO(profile)`.
   Done when: `npm test -- src/data/profile.test.ts` confirma 11 etapas, 4 arquivos, flag falsa e campos tipados; `npm run typecheck` passa; `node -e` confirma `TODO(profile)` no arquivo.
-- [ ] T5 Criar as primitivas Icon e Button — files: src/components/ui/Icon.tsx, src/components/ui/Icon.test.tsx, src/components/ui/Button.tsx, src/components/ui/Button.test.tsx — tests: src/components/ui/Icon.test.tsx, src/components/ui/Button.test.tsx — closes: F1 (primitivas)
+- [x] T5 Criar as primitivas Icon e Button — files: src/components/ui/Icon.tsx, src/components/ui/Icon.test.tsx, src/components/ui/Button.tsx, src/components/ui/Button.test.tsx — tests: src/components/ui/Icon.test.tsx, src/components/ui/Button.test.tsx — closes: F1 (primitivas)
   Icon expõe o union `IconName` com os quinze símbolos do mockup e renderiza SVG decorativo (`aria-hidden`); Button cobre variantes, estado desabilitado e ativação por teclado.
   Done when: `npm test -- src/components/ui/Icon.test.tsx src/components/ui/Button.test.tsx` passa e nenhum literal de cor ou espaçamento aparece nos componentes.
-- [ ] T6 Criar Window, WindowBar e WindowControls acessíveis — files: src/components/ui/Window.tsx, src/components/ui/Window.test.tsx, src/components/ui/WindowBar.tsx, src/components/ui/WindowBar.test.tsx, src/components/ui/WindowControls.tsx, src/components/ui/WindowControls.test.tsx — tests: src/components/ui/Window.test.tsx, src/components/ui/WindowBar.test.tsx, src/components/ui/WindowControls.test.tsx — closes: F1 (chrome)
+- [x] T6 Criar Window, WindowBar e WindowControls acessíveis — files: src/components/ui/Window.tsx, src/components/ui/Window.test.tsx, src/components/ui/WindowBar.tsx, src/components/ui/WindowBar.test.tsx, src/components/ui/WindowControls.tsx, src/components/ui/WindowControls.test.tsx — tests: src/components/ui/Window.test.tsx, src/components/ui/WindowBar.test.tsx, src/components/ui/WindowControls.test.tsx — closes: F1 (chrome)
   Window recebe `title`, `icon`, `children`, callbacks de fechar/minimizar/expandir, `expanded` e o rótulo dos controles; WindowControls usa nomes pt-BR e `aria-pressed` no expandir.
   Done when: `npm test -- src/components/ui/Window.test.tsx src/components/ui/WindowBar.test.tsx src/components/ui/WindowControls.test.tsx` encontra a janela pelo título, cada controle pelo nome e dispara os callbacks.
-- [ ] T7 Criar Sheet e useMediaQuery para o layout empilhado — files: src/components/ui/Sheet.tsx, src/components/ui/Sheet.test.tsx, src/components/ui/useMediaQuery.ts, src/components/ui/useMediaQuery.test.ts — tests: src/components/ui/Sheet.test.tsx, src/components/ui/useMediaQuery.test.ts — closes: F1 (mobile)
+- [x] T7 Criar Sheet e useMediaQuery para o layout empilhado — files: src/components/ui/Sheet.tsx, src/components/ui/Sheet.test.tsx, src/components/ui/useMediaQuery.ts, src/components/ui/useMediaQuery.test.ts — tests: src/components/ui/Sheet.test.tsx, src/components/ui/useMediaQuery.test.ts — closes: F1 (mobile)
   Sheet reusa WindowBar/WindowControls, tem `data-layout="stack"` e não usa `position: fixed`; useMediaQuery escuta `(max-width: 720px)` com `addEventListener` e limpa no unmount.
   Done when: `npm test -- src/components/ui/Sheet.test.tsx src/components/ui/useMediaQuery.test.ts` passa com matchMedia mockado.
-- [ ] T8 Criar SystemBar, Clock via hook e ThemeToggle — files: src/components/ui/SystemBar.tsx, src/components/ui/SystemBar.test.tsx, src/components/ui/ThemeToggle.tsx, src/components/ui/ThemeToggle.test.tsx, src/components/ui/useClock.ts — tests: src/components/ui/SystemBar.test.tsx, src/components/ui/ThemeToggle.test.tsx — closes: F1 (barra de sistema e tema)
+- [x] T8 Criar SystemBar, Clock via hook e ThemeToggle — files: src/components/ui/SystemBar.tsx, src/components/ui/SystemBar.test.tsx, src/components/ui/ThemeToggle.tsx, src/components/ui/ThemeToggle.test.tsx, src/components/ui/useClock.ts — tests: src/components/ui/SystemBar.test.tsx, src/components/ui/ThemeToggle.test.tsx — closes: F1 (barra de sistema e tema)
   SystemBar tem marca, menu Sobre/Projetos/Mensagens/Contato, `<time>` em pt-BR e ThemeToggle; useClock atualiza a cada segundo e limpa o intervalo.
   Done when: `npm test -- src/components/ui/SystemBar.test.tsx src/components/ui/ThemeToggle.test.tsx` prova horário com fake timers, comandos do menu e alternância do tema.
 - [ ] T9 Criar o Hero — files: src/apps/hero/Hero.tsx, src/apps/hero/Hero.test.tsx — tests: src/apps/hero/Hero.test.tsx — closes: F1 (hero)
@@ -165,3 +164,5 @@ Feature: Portfólio desktop
 - 2026-12-02 created.
 - 2026-12-02 T1 done: deps instaladas, typecheck/lint/build exit 0
 - 2026-12-02 typecheck, lint, build, format:check exit 0; smoke test 1/1 passed via verifier
+- 2026-12-02 T3 theme tests 3/3 passed
+- 2026-12-02 build e typecheck OK

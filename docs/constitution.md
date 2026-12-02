@@ -1,5 +1,5 @@
 # Constitution
-- C1 Use Vite 8 with React 19, TypeScript 5.9 and styled-components 6, and add no other runtime library — check: `package.json` dependencies match the approved list in work file 0001, decision D2 — paths: package*.json
+- C1 Use Vite 8 with React 19, TypeScript 6.0.3 and styled-components 6, and add no other runtime library — check: `package.json` dependencies match the approved list in work file 0001, decision D2 — paths: package*.json
 - C2 Style everything with styled-components: no `.css` imports, CSS modules, Tailwind or `style={{` objects in JSX — check: `grep -R "\.css\|style={{" src` returns nothing, and GlobalStyle is the only global style — paths: src/**
 - C3 Keep one exported React component per `.tsx` file, with the file named after it — check: review every `src/**/*.tsx`; test files and hooks are exempt — paths: src/**/*.tsx
 - C4 Do not create barrel files; import each symbol from the file that declares it — check: no `index.ts` or `index.tsx` under `src/` only re-exports modules — paths: src/**
@@ -11,6 +11,6 @@
 - C10 Animate with CSS only, through styled-components transitions and keyframes, and disable non-essential motion under `prefers-reduced-motion: reduce` — check: `package.json` has no animation library, and a reduced-motion test shows the chat history at once — paths: src/**
 - C11 Write all user-facing copy in pt-BR, preserve the mockup humour, and use no emoji in code or UI — check: review the rendered strings and confirm `grep` for emoji code points in `src` returns nothing — paths: src/**
 - C12 Read all personal content from `src/data/profile.ts`, and mark every unknown value `TODO(profile)` — check: the name, email and links appear outside `src/data` only as type imports — paths: src/**
-- C13 Use no backend, network request, analytics or storage beyond the theme key `portfolio-theme`; external links open with `rel="noopener noreferrer"` — check: `grep -R "fetch(\|axios\|localStorage" src` shows only the theme storage, and links are reviewed — paths: src/**
+- C13 Use no backend, network request, analytics or storage beyond the theme key `portfolio:theme`; external links open with `rel="noopener noreferrer"` — check: `grep -R "fetch(\|axios\|localStorage" src` shows only the theme storage, and links are reviewed — paths: src/**
 - C14 Ship only `retrato.webp`, `fundo-2.webp` and `favicon.svg` in `public/`, with no file over 200 KB — check: list `public/` and compare with these three names — paths: public/**
 - C15 Report a task done only when `npm run lint`, `npm run test:run` and `npm run build` all exit 0 — check: run the three commands on the task's files

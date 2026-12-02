@@ -1,4 +1,35 @@
 {
+  "provider": {
+    "9router": {
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://127.0.0.1:20128/v1",
+        "apiKey": "sk-277dc8e7fca9435a-as8ntt-c893a72d"
+      },
+      "models": {
+        "provider/model-id": {
+          "name": "provider/model-id",
+          "modalities": {
+            "input": [
+              "text",
+              "image"
+            ],
+            "output": [
+              "text"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "model": "9router/opencode-free",
+  "agent": {
+    "explorer": {
+      "description": "Fast explorer subagent for codebase exploration",
+      "mode": "subagent",
+      "model": "9router/opencode-free"
+    }
+  },
   "permissions": [
     {
       "action": "external_directory",
