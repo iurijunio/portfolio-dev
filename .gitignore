@@ -1,0 +1,22 @@
+# agents-flow:begin
+.agents-flow/state/
+.codex/hooks.json
+# agents-flow:end
+
+node_modules/
+dist/
+coverage/
+*.local
+.DS_Store
+
+# local agent harness (kept out of the repo)
+.agents-flow/
+.opencode/
+.claude/
+.codex/
+AGENTS.md
+CLAUDE.md
+__pycache__/
+*.pyc
+.agents/
+
