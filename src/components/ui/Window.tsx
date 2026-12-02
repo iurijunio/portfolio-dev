@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { WindowBar } from './WindowBar'
 
 interface WindowProps {
@@ -11,9 +12,18 @@ interface WindowProps {
   isExpanded?: boolean
 }
 
+const Frame = styled.div`
+  border: 1px solid ${({ theme }) => theme.colors.line};
+  padding: ${({ theme }) => theme.spacing.md};
+`
+
+const Content = styled.div`
+  padding: ${({ theme }) => theme.spacing.md};
+`
+
 export const Window: React.FC<WindowProps> = ({ title, icon, children, ...barProps }) => (
-  <div className="border border-solid p-4">
+  <Frame>
     <WindowBar title={title} icon={icon} {...barProps} />
-    <div className="p-4">{children}</div>
-  </div>
+    <Content>{children}</Content>
+  </Frame>
 )

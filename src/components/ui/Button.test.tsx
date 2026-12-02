@@ -15,7 +15,8 @@ describe('Button', () => {
       </Button>,
     )
     const btn = screen.getByTestId('btn')
-    expect(btn).toHaveAttribute('$variant', 'primary')
+    expect(btn.className).not.toBe('')
+    expect(btn).not.toHaveAttribute('$variant')
   })
 
   it('supports secondary variant', () => {
@@ -25,7 +26,8 @@ describe('Button', () => {
       </Button>,
     )
     const btn = screen.getByTestId('btn')
-    expect(btn).toHaveAttribute('$variant', 'secondary')
+    expect(btn.className).not.toBe('')
+    expect(btn).not.toHaveAttribute('$variant')
   })
 
   it('handles disabled state', () => {

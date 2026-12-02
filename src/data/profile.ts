@@ -2,6 +2,7 @@ export interface Profile {
   name: string
   title: string
   headline: string
+  headlineSuffix: string
   about: string
   photo: string
   cvAvailable: boolean
@@ -47,6 +48,7 @@ export const profile: Profile = {
   name: 'TODO(profile)',
   title: 'TODO(profile)',
   headline: 'TODO(profile)',
+  headlineSuffix: 'há 10 anos.',
   about: 'TODO(profile)',
   photo: '',
   cvAvailable: false,

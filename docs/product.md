@@ -31,7 +31,7 @@ React, TypeScript e styled-components, e deixar o contato e o currículo a um cl
 - Aplicativo nativo ou PWA instalável.
 
 ## Constraints
-- Stack fixa: Vite 8, React 19, TypeScript 5.9 e styled-components 6; Node.js 22.22.2 ou superior.
+- Stack fixa: Vite 8, React 19, TypeScript 6.0.3 e styled-components 6; Node.js 22.22.2 ou superior.
 - Testes com Vitest, React Testing Library, jest-dom, user-event e jsdom.
 - Nenhuma dependência além da lista aprovada no arquivo de trabalho 0001.
 - Todo texto de interface em pt-BR, preservando o humor do mockup.
@@ -42,15 +42,11 @@ React, TypeScript e styled-components, e deixar o contato e o currículo a um cl
 - Deploy estático na Vercel, sem servidor.
 
 ## Features
-- F1 Área de trabalho interativa: shell macOS com janelas flutuantes no desktop e pilha com dock
-  fixa no mobile, barra de sistema com relógio, hero, perfil, dock, terminal, chat, lixeira e
-  alternância de tema persistida; CTAs de WhatsApp e Projetos com o botão de CV desabilitado pela
-  flag; conteúdo placeholder com `TODO(profile)` em `src/data/profile.ts`; e a config da Vercel no
-  repositório (`vercel.json` e README) — status: active — work: 0001-portfolio-react.md
-- F2 Conteúdo real do perfil e arquivo do CV para download — status: todo — work: none — fora do
-  escopo de 0001-portfolio-react.md, que entrega apenas placeholders e o botão de CV desabilitado
-- F3 Publicação em produção na Vercel com domínio próprio — status: todo — work:
-  0001-portfolio-react.md (só o `vercel.json` do repositório, tarefa T18; publicação e domínio
-  ficam para outro trabalho)
-- F4 Prévia social, metadados e imagem de compartilhamento — status: todo — work: none — fora do
-  escopo de 0001-portfolio-react.md
+- F1 Página no ar com barra de sistema (relógio), hero, perfil e dock fixa — status: active — work: 0002-desktop-page-shell.md
+- F2 Janelas flutuantes no desktop e pilha no mobile, com foco e teclado — status: todo — work: none
+- F3 Terminal com seis comandos e histórico com atalho — status: todo — work: none
+- F4 Chat de três participantes com replay — status: todo — work: none
+- F5 Lixeira com quatro arquivos, prévias, esvaziar e badge na dock — status: todo — work: none
+- F6 Botões WhatsApp e Projetos; botão de CV desabilitado pela flag — status: todo — work: none
+- F7 Alternância de tema claro e escuro, persistida no navegador — status: todo — work: none
+- F8 Conteúdo real do perfil e arquivo do CV para download — status: todo — work: none

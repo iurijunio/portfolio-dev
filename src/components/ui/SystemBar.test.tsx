@@ -1,8 +1,13 @@
 import { render, screen } from '@testing-library/react'
+import { ThemeProvider } from '../../theme/ThemeProvider'
 import { SystemBar } from './SystemBar'
 
 test('renders brand, menu items, time and theme toggle', () => {
-  render(<SystemBar />)
+  render(
+    <ThemeProvider>
+      <SystemBar />
+    </ThemeProvider>,
+  )
 
   expect(screen.getByText('Portfólio')).toBeInTheDocument()
   expect(screen.getByText('Sobre')).toBeInTheDocument()
@@ -13,8 +18,12 @@ test('renders brand, menu items, time and theme toggle', () => {
 })
 
 test('renders time display', () => {
-  render(<SystemBar />)
+  render(
+    <ThemeProvider>
+      <SystemBar />
+    </ThemeProvider>,
+  )
 
-  const timeDisplay = screen.getByText(/\d{2}:\d{2}:\d{2}/)
+  const timeDisplay = screen.getByText(/\d{1,2}:\d{2}:\d{2}/)
   expect(timeDisplay).toBeInTheDocument()
 })

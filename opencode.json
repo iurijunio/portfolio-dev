@@ -1,10 +1,4 @@
 {
-  "agent": {
-    "explorer": {
-      "description": "Fast explorer subagent for codebase exploration",
-      "mode": "subagent"
-    }
-  },
   "permissions": [
     {
       "action": "external_directory",
@@ -764,17 +758,16 @@
   ],
   "default_agent": "orchestrator",
   "agents": {
-    "build": {
-      "disabled": true
-    },
-    "plan": {
-      "disabled": true
-    },
-    "general": {
-      "disabled": true
-    },
-    "explore": {
-      "disabled": true
-    }
+    "build": { "disabled": true },
+    "plan": { "disabled": true },
+    "general": { "disabled": true },
+    "explore": { "disabled": true },
+    "orchestrator": { "model": "opencode-go/deepseek-v4.1-flash" },
+    "scout": { "model": "opencode-go/deepseek-v4.1-flash" },
+    "verifier": { "model": "opencode-go/deepseek-v4.1-flash" },
+    "implementer": { "model": "opencode-go/deepseek-v4.1-flash" },
+    "planner": { "model": "opencode-go/deepseek-v4-pro" },
+    "reviewer": { "model": "opencode-go/deepseek-v4-pro" },
+    "advisor": { "model": "opencode-go/deepseek-v4-pro" }
   }
 }

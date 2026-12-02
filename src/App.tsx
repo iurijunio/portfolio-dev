@@ -1,23 +1,21 @@
+import { useState } from 'react'
 import { ThemeProvider } from './theme/ThemeProvider'
 import { SystemBar } from './components/ui/SystemBar'
-import { Window } from './components/ui/Window'
+import { Dock } from './components/ui/Dock'
+import { Hero } from './apps/hero/Hero'
+import { Profile } from './apps/profile/Profile'
 
 export function App() {
+  const [isProfileOpen, setIsProfileOpen] = useState(true)
+
   return (
     <ThemeProvider>
-      <Window
-        title="Portfólio · Frontend Sênior"
-        icon={null}
-        onMinimize={() => {}}
-        onExpand={() => {}}
-        onClose={() => {}}
-      >
-        <SystemBar />
-        <main>
-          <h1>Portfólio · Frontend Sênior</h1>
-          <p>O desktop está sendo montado. Volte em instantes.</p>
-        </main>
-      </Window>
+      <SystemBar />
+      <main>
+        <Hero />
+      </main>
+      <Profile isOpen={isProfileOpen} onClose={() => setIsProfileOpen(false)} />
+      <Dock onProfileOpen={() => setIsProfileOpen(true)} />
     </ThemeProvider>
   )
 }
