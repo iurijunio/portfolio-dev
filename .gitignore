@@ -19,4 +19,4 @@ CLAUDE.md
 __pycache__/
 *.pyc
 .agents/
-
+opencode.json

@@ -1,0 +1,10 @@
+dist
+coverage
+node_modules
+package-lock.json
+.opencode
+.agents-flow
+.agents
+.claude
+.codex
+docs
