@@ -3,7 +3,7 @@ import { ThemeProvider } from '../../theme/ThemeProvider'
 import { ThemeToggle } from './ThemeToggle'
 
 test('renders theme toggle button with moon icon in dark mode', () => {
-  render(
+  const { container } = render(
     <ThemeProvider>
       <ThemeToggle />
     </ThemeProvider>,
@@ -11,11 +11,11 @@ test('renders theme toggle button with moon icon in dark mode', () => {
 
   const button = screen.getByRole('button', { name: /tema/ })
   expect(button).toBeInTheDocument()
-  expect(button).toHaveTextContent('🌙')
+  expect(container.querySelector('svg.lucide-moon')).toBeInTheDocument()
 })
 
 test('toggles theme and changes icon', () => {
-  render(
+  const { container } = render(
     <ThemeProvider>
       <ThemeToggle />
     </ThemeProvider>,
@@ -23,5 +23,5 @@ test('toggles theme and changes icon', () => {
 
   const button = screen.getByRole('button', { name: /tema/ })
   fireEvent.click(button)
-  expect(button).toHaveTextContent('☀️')
+  expect(container.querySelector('svg.lucide-sun')).toBeInTheDocument()
 })

@@ -42,8 +42,8 @@ React, TypeScript e styled-components, e deixar o contato e o currículo a um cl
 - Deploy estático na Vercel, sem servidor.
 
 ## Features
-- F1 Página no ar com barra de sistema (relógio), hero, perfil e dock fixa — status: active — work: 0002-desktop-page-shell.md
-- F2 Janelas flutuantes no desktop e pilha no mobile, com foco e teclado — status: todo — work: none
+- F1 Página no ar com barra de sistema (relógio), hero, perfil e dock fixa — status: done — work: none
+- F2 Janelas flutuantes no desktop e pilha no mobile, com foco e teclado — status: done — work: 0003-windows-stack-focus.md
 - F3 Terminal com seis comandos e histórico com atalho — status: todo — work: none
 - F4 Chat de três participantes com replay — status: todo — work: none
 - F5 Lixeira com quatro arquivos, prévias, esvaziar e badge na dock — status: todo — work: none

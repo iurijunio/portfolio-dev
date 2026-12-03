@@ -1,3 +1,4 @@
+import { Icon } from './Icon'
 import { useTheme } from '../../theme/useTheme'
 
 export function ThemeToggle() {
@@ -9,7 +10,7 @@ export function ThemeToggle() {
       onClick={toggle}
       aria-label={themeName === 'dark' ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
     >
-      {themeName === 'dark' ? '🌙' : '☀️'}
+      <Icon name={themeName === 'dark' ? 'moon' : 'sun'} />
     </button>
   )
 }

@@ -22,6 +22,6 @@ describe('Hero', () => {
   it('renders description from profile as the last paragraph text', () => {
     render(<Hero />, { wrapper: ThemeProvider })
     const matches = screen.getAllByText('TODO(profile)')
-    expect(matches[2].tagName).toBe('P')
+    expect(matches[2]?.tagName).toBe('P')
   })
 })

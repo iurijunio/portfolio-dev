@@ -1,4 +1,5 @@
 import { render, screen, fireEvent } from '@testing-library/react'
+import { ThemeProvider } from '../../theme/ThemeProvider'
 import { WindowControls } from './WindowControls'
 
 test('renders window controls and triggers callbacks', () => {
@@ -6,7 +7,11 @@ test('renders window controls and triggers callbacks', () => {
   const onExpand = vi.fn()
   const onClose = vi.fn()
 
-  render(<WindowControls onMinimize={onMinimize} onExpand={onExpand} onClose={onClose} />)
+  render(
+    <ThemeProvider>
+      <WindowControls onMinimize={onMinimize} onExpand={onExpand} onClose={onClose} />
+    </ThemeProvider>,
+  )
 
   fireEvent.click(screen.getByLabelText('Minimizar'))
   expect(onMinimize).toHaveBeenCalled()

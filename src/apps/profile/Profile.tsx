@@ -1,48 +1,69 @@
-import { useState } from 'react'
+import { useEffect, useRef } from 'react'
 import styled from 'styled-components'
 import { profile } from '../../data/profile'
 import { Window } from '../../components/ui/Window'
+import { useMediaQuery } from '../../components/ui/useMediaQuery'
+import type { WindowPosition } from '../../components/ui/useWindowState'
 
-const Panel = styled.section`
-  position: fixed;
-  top: ${({ theme }) => theme.spacing.xxl};
-  left: ${({ theme }) => theme.spacing.xl};
-  width: 18rem;
-  max-width: calc(100vw - ${({ theme }) => theme.spacing.xl});
-  background: ${({ theme }) => theme.colors.panel};
-  border-radius: ${({ theme }) => theme.radii.window};
-  box-shadow: ${({ theme }) => theme.shadows.window};
-  color: ${({ theme }) => theme.colors.text};
+const STACKED_QUERY = '(max-width: 720px)'
+
+const Slot = styled.div<{ $hidden: boolean }>`
+  display: ${({ $hidden }) => ($hidden ? 'none' : 'block')};
 `
 
-const noop = () => {}
-
 interface ProfileProps {
-  isOpen?: boolean
-  onClose?: () => void
+  isOpen: boolean
+  isMinimized?: boolean
+  isMaximized?: boolean
+  position?: WindowPosition
+  onClose: () => void
+  onMinimize: () => void
+  onToggleMaximize: () => void
+  onMove?: (dx: number, dy: number) => void
 }
 
-export function Profile({ isOpen, onClose }: ProfileProps) {
-  const [isLocalOpen, setIsLocalOpen] = useState(true)
-  const isControlled = isOpen !== undefined
-  const open = isControlled ? isOpen : isLocalOpen
+export function Profile({
+  isOpen,
+  isMinimized = false,
+  isMaximized = false,
+  position,
+  onClose,
+  onMinimize,
+  onToggleMaximize,
+  onMove,
+}: ProfileProps) {
+  const slotRef = useRef<HTMLDivElement>(null)
+  const wasVisible = useRef(isOpen && !isMinimized)
+  const isStacked = useMediaQuery(STACKED_QUERY)
 
-  if (!open) {
+  useEffect(() => {
+    const isVisible = isOpen && !isMinimized
+
+    if (isVisible && !wasVisible.current) {
+      slotRef.current?.querySelector<HTMLElement>('[role="group"]')?.focus()
+    }
+
+    wasVisible.current = isVisible
+  }, [isOpen, isMinimized])
+
+  if (!isOpen) {
     return null
   }
 
-  const handleClose = () => {
-    if (!isControlled) {
-      setIsLocalOpen(false)
-    }
-    onClose?.()
-  }
-
   return (
-    <Panel aria-label="Perfil">
-      <Window title="Perfil" onMinimize={noop} onExpand={noop} onClose={handleClose}>
+    <Slot ref={slotRef} $hidden={isMinimized}>
+      <Window
+        title="Perfil"
+        onMinimize={onMinimize}
+        onExpand={onToggleMaximize}
+        onClose={onClose}
+        isMaximized={isMaximized}
+        isStacked={isStacked}
+        position={position}
+        onMove={onMove}
+      >
         <p>{profile.name}</p>
       </Window>
-    </Panel>
+    </Slot>
   )
 }

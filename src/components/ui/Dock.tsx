@@ -1,7 +1,14 @@
+import type { Ref } from 'react'
 import styled from 'styled-components'
+
+import { Icon } from './Icon'
 
 interface DockProps {
   onProfileOpen: () => void
+  isProfileOpen?: boolean
+  isProfileMinimized?: boolean
+  onProfileToggle?: () => void
+  profileButtonRef?: Ref<HTMLButtonElement>
 }
 
 const Bar = styled.nav`
@@ -24,13 +31,13 @@ const Tray = styled.div`
   gap: ${({ theme }) => theme.spacing.sm};
   padding: ${({ theme }) => theme.spacing.xs} ${({ theme }) => theme.spacing.md};
   background: ${({ theme }) => theme.colors.glass};
-  border: 1px solid ${({ theme }) => theme.colors.line};
   border-radius: ${({ theme }) => theme.radii.xl};
   box-shadow: ${({ theme }) => theme.shadows.dock};
   pointer-events: auto;
 `
 
-const Icon = styled.button`
+const DockButton = styled.button`
+  position: relative;
   display: grid;
   place-items: center;
   width: 2.75rem;
@@ -42,6 +49,14 @@ const Icon = styled.button`
   color: ${({ theme }) => theme.colors.text};
   box-shadow: ${({ theme }) => theme.shadows.icon};
   cursor: pointer;
+  transition:
+    transform ${({ theme }) => theme.motion.ease},
+    box-shadow ${({ theme }) => theme.motion.ease};
+
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: ${({ theme }) => theme.shadows.icon}, ${({ theme }) => theme.shadows.badge};
+  }
 
   &:focus-visible {
     outline: 2px solid ${({ theme }) => theme.colors.accent};
@@ -52,24 +67,54 @@ const Icon = styled.button`
     opacity: 0.4;
     cursor: not-allowed;
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
 `
 
-export function Dock({ onProfileOpen }: DockProps) {
+const Indicator = styled.span<{ $minimized: boolean }>`
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  width: ${({ theme }) => theme.spacing.xxs};
+  height: ${({ theme }) => theme.spacing.xxs};
+  border-radius: ${({ theme }) => theme.radii.pill};
+  background: ${({ theme, $minimized }) => ($minimized ? theme.colors.muted : theme.colors.mint)};
+  transform: translateX(-50%);
+`
+
+export function Dock({
+  onProfileOpen,
+  isProfileOpen = false,
+  isProfileMinimized = false,
+  onProfileToggle,
+  profileButtonRef,
+}: DockProps) {
+  const handleProfileClick = onProfileToggle ?? onProfileOpen
+
   return (
     <Bar aria-label="Aplicativos">
       <Tray>
-        <Icon type="button" aria-label="Abrir perfil" onClick={onProfileOpen}>
-          <span aria-hidden="true">P</span>
-        </Icon>
-        <Icon type="button" aria-label="Terminal" disabled>
-          <span aria-hidden="true">&gt;_</span>
-        </Icon>
-        <Icon type="button" aria-label="Chat" disabled>
-          <span aria-hidden="true">C</span>
-        </Icon>
-        <Icon type="button" aria-label="Lixeira" disabled>
-          <span aria-hidden="true">L</span>
-        </Icon>
+        <DockButton
+          ref={profileButtonRef}
+          type="button"
+          aria-label="Perfil"
+          aria-pressed={isProfileOpen && !isProfileMinimized}
+          onClick={handleProfileClick}
+        >
+          <Icon name="user" />
+          {isProfileOpen && <Indicator aria-hidden="true" $minimized={isProfileMinimized} />}
+        </DockButton>
+        <DockButton type="button" aria-label="Terminal" disabled>
+          <Icon name="terminal" />
+        </DockButton>
+        <DockButton type="button" aria-label="Chat" disabled>
+          <Icon name="chat" />
+        </DockButton>
+        <DockButton type="button" aria-label="Lixeira" disabled>
+          <Icon name="trash" />
+        </DockButton>
       </Tray>
     </Bar>
   )

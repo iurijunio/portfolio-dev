@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-02T23:48:05.788Z",
+  "title": "Design System: Portfólio Frontend Interativo",
+  "extensions": {
+    "colorMeta": {
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Lavanda Elétrica",
+        "canonical": "#dcc7ff",
+        "tonalRamp": [
+          "#0e0718",
+          "#291d3a",
+          "#493962",
+          "#6c5889",
+          "#8f7bae",
+          "#b2a1cf",
+          "#d6caec",
+          "#f1ebfc"
+        ]
+      },
+      "accent-light": {
+        "role": "primary",
+        "displayName": "Lavanda Profunda",
+        "canonical": "#6b3fae",
+        "tonalRamp": [
+          "#100126",
+          "#2d0d54",
+          "#4f2687",
+          "#7146b5",
+          "#946bdd",
+          "#b695f9",
+          "#d9c3ff",
+          "#f2e8ff"
+        ]
+      },
+      "mint-dark": {
+        "role": "primary",
+        "displayName": "Menta Sinal",
+        "canonical": "#b2efd9",
+        "tonalRamp": [
+          "#000f09",
+          "#032b21",
+          "#184d3e",
+          "#36705e",
+          "#599480",
+          "#86b7a5",
+          "#b7dacd",
+          "#e2f3ec"
+        ]
+      },
+      "mint-light": {
+        "role": "primary",
+        "displayName": "Menta Confirmada",
+        "canonical": "#1f7a63",
+        "tonalRamp": [
+          "#001009",
+          "#002d20",
+          "#00503d",
+          "#15745d",
+          "#439880",
+          "#76bba5",
+          "#adddcd",
+          "#ddf5ec"
+        ]
+      },
+      "desktop-dark": {
+        "role": "neutral",
+        "displayName": "Violeta Núcleo",
+        "canonical": "#0e081a",
+        "tonalRamp": [
+          "#0c0a12",
+          "#25212f",
+          "#443f53",
+          "#655f77",
+          "#88829b",
+          "#ada7bd",
+          "#d2cedf",
+          "#efedf5"
+        ]
+      },
+      "desktop-light": {
+        "role": "neutral",
+        "displayName": "Papel Lavanda",
+        "canonical": "#f4f0fb",
+        "tonalRamp": [
+          "#0c0a0e",
+          "#252328",
+          "#444149",
+          "#65616b",
+          "#88848e",
+          "#aca9b2",
+          "#d2d0d6",
+          "#efeef1"
+        ]
+      },
+      "panel-dark": {
+        "role": "neutral",
+        "displayName": "Vidro Noturno",
+        "canonical": "#1b1428",
+        "tonalRamp": [
+          "#0c0912",
+          "#262130",
+          "#453e53",
+          "#665f77",
+          "#89819b",
+          "#ada7be",
+          "#d3cedf",
+          "#efedf6"
+        ]
+      },
+      "panel-light": {
+        "role": "neutral",
+        "displayName": "Vidro Diurno",
+        "canonical": "#fbf8ff",
+        "tonalRamp": [
+          "#0c0b0d",
+          "#252327",
+          "#434146",
+          "#646268",
+          "#87858b",
+          "#aca9af",
+          "#d2d0d4",
+          "#efeef0"
+        ]
+      },
+      "chrome-dark": {
+        "role": "neutral",
+        "displayName": "Cromo Noturno",
+        "canonical": "#2b213b",
+        "tonalRamp": [
+          "#0d0913",
+          "#272032",
+          "#463d56",
+          "#685d7b",
+          "#8b809f",
+          "#afa5c1",
+          "#d4cde2",
+          "#f0ecf7"
+        ]
+      },
+      "chrome-light": {
+        "role": "neutral",
+        "displayName": "Cromo Diurno",
+        "canonical": "#ece5f8",
+        "tonalRamp": [
+          "#0c0a0f",
+          "#26222c",
+          "#453f4d",
+          "#666070",
+          "#898394",
+          "#ada8b7",
+          "#d3cfda",
+          "#efedf3"
+        ]
+      },
+      "glass-dark": {
+        "role": "neutral",
+        "displayName": "Vidro Fumê",
+        "canonical": "#251a39",
+        "tonalRamp": [
+          "#0d0915",
+          "#272035",
+          "#463c5b",
+          "#675c80",
+          "#8a7fa5",
+          "#aea5c7",
+          "#d3cce5",
+          "#f0ecf9"
+        ]
+      },
+      "glass-light": {
+        "role": "neutral",
+        "displayName": "Vidro Leitoso",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      },
+      "text-dark": {
+        "role": "neutral",
+        "displayName": "Tinta Lunar",
+        "canonical": "#f7f4ff",
+        "tonalRamp": [
+          "#0b0b0e",
+          "#252328",
+          "#434149",
+          "#64626b",
+          "#87848e",
+          "#aca9b2",
+          "#d1d0d6",
+          "#efeef1"
+        ]
+      },
+      "text-light": {
+        "role": "neutral",
+        "displayName": "Tinta Ameixa",
+        "canonical": "#241a33",
+        "tonalRamp": [
+          "#0d0913",
+          "#272032",
+          "#463d56",
+          "#685d7b",
+          "#8b809f",
+          "#afa5c1",
+          "#d4cde1",
+          "#f0ecf7"
+        ]
+      },
+      "muted-dark": {
+        "role": "neutral",
+        "displayName": "Lavanda Fraca",
+        "canonical": "#cbc3dc",
+        "tonalRamp": [
+          "#0c0a11",
+          "#26212e",
+          "#453f51",
+          "#665f75",
+          "#898299",
+          "#ada7bc",
+          "#d3cedd",
+          "#efedf5"
+        ]
+      },
+      "muted-light": {
+        "role": "neutral",
+        "displayName": "Ameixa Fumada",
+        "canonical": "#5f5373",
+        "tonalRamp": [
+          "#0d0914",
+          "#272033",
+          "#473c58",
+          "#685c7d",
+          "#8c7fa1",
+          "#b0a5c3",
+          "#d4cde3",
+          "#f0ecf8"
+        ]
+      },
+      "accent-ink-dark": {
+        "role": "primary",
+        "displayName": "Tinta de Lavanda",
+        "canonical": "#24123f",
+        "tonalRamp": [
+          "#0d0718",
+          "#281d3c",
+          "#473964",
+          "#69598c",
+          "#8c7bb1",
+          "#b0a2d2",
+          "#d5cbee",
+          "#f0ebfd"
+        ]
+      },
+      "accent-ink-light": {
+        "role": "primary",
+        "displayName": "Tinta de Lavanda",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#242424",
+          "#424242",
+          "#636363",
+          "#868686",
+          "#ababab",
+          "#d1d1d1",
+          "#eeeeee"
+        ]
+      }
+    },
+    "shadows": [
+      {
+        "name": "window",
+        "value": "0 24px 62px #08051085, 0 6px 14px #08051045",
+        "purpose": "Separa a janela flutuante do fundo violeta com uma sombra longa e macia."
+      },
+      {
+        "name": "dock",
+        "value": "0 14px 45px #08051290, inset 0 1px 0 #f5eaff12",
+        "purpose": "Sustenta a bandeja de vidro no rodapé e desenha o brilho interno que sugere vidro."
+      },
+      {
+        "name": "icon",
+        "value": "0 5px 12px #11082176, inset 0 1px 0 #ffffff33",
+        "purpose": "Faz cada botão da dock e cada controle parecer uma pastilha apoiada."
+      },
+      {
+        "name": "portrait",
+        "value": "0 4px 12px #11082080",
+        "purpose": "Dá peso ao retrato de perfil sem recorrer a borda."
+      },
+      {
+        "name": "badge",
+        "value": "0 2px 6px #08051189",
+        "purpose": "Assenta indicadores pequenos, como o ponto de janela aberta na dock."
+      },
+      {
+        "name": "inset",
+        "value": "inset 0 2px 7px #08051163",
+        "purpose": "Afunda campos e áreas internas, onde a luz entra em vez de sair."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "160ms ease-out",
+        "purpose": "Toda transição de hover, foco, abertura e fechamento de janela."
+      }
+    ],
+    "breakpoints": [{ "name": "mobile", "value": "720px" }]
+  },
+  "components": [
+    {
+      "name": "Botão primário",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ação principal: fundo lavanda, tinta escura e raio de pílula.",
+      "html": "<button type='button' class='ds-btn-primary'>Baixar currículo</button>",
+      "css": ".ds-btn-primary { background: #dcc7ff; color: #24123f; border: 0; border-radius: 999px; padding: 0.75rem 1.5rem; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.9375rem; font-weight: 600; line-height: 1; cursor: pointer; box-shadow: 0 2px 8px #08051189; transition: transform 160ms ease-out, box-shadow 160ms ease-out; } .ds-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 10px 24px #08051085; } .ds-btn-primary:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Botão de ícone da dock",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Círculo cromado de 2.75rem com ícone lucide de 20px e indicador menta quando o app está aberto.",
+      "html": "<button type='button' class='ds-dock-icon' aria-label='Abrir perfil'><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg></button>",
+      "css": ".ds-dock-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: #2b213b; color: #f7f4ff; box-shadow: 0 5px 12px #11082176, inset 0 1px 0 #ffffff33; cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out; } .ds-dock-icon:hover { transform: translateY(-1px); box-shadow: 0 10px 22px #11082199, inset 0 1px 0 #ffffff33; } .ds-dock-icon:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; } .ds-dock-icon[disabled] { opacity: 0.4; cursor: not-allowed; }"
+    },
+    {
+      "name": "Janela",
+      "kind": "card",
+      "refersTo": "window",
+      "description": "Superfície de vidro com barra de título arrastável, três controles e sombra longa, sem borda.",
+      "html": "<section class='ds-window' aria-label='Perfil'><header class='ds-window-bar'><span class='ds-window-title'>Perfil</span><div class='ds-window-controls'><button type='button' class='ds-window-control' aria-label='Minimizar'><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M5 12h14'/></svg></button><button type='button' class='ds-window-control' aria-label='Maximizar' aria-pressed='false'><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><rect width='18' height='18' x='3' y='3' rx='2'/></svg></button><button type='button' class='ds-window-control' aria-label='Fechar'><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg></button></div></header><div class='ds-window-body'>Desenvolvedor frontend sênior. Arraste pelo título.</div></section>",
+      "css": ".ds-window { width: 18rem; max-width: 100%; padding: 1rem; background: #1b1428; color: #f7f4ff; border-radius: 1.15rem; box-shadow: 0 24px 62px #08051085, 0 6px 14px #08051045; font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 0.9375rem; line-height: 1.5; transition: transform 160ms ease-out, box-shadow 160ms ease-out; } .ds-window:hover { transform: translateY(-1px); box-shadow: 0 28px 72px #08051099, 0 8px 18px #08051045; } .ds-window-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.5rem; border-radius: 0.65rem; cursor: grab; } .ds-window-bar:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; } .ds-window-title { font-weight: 600; } .ds-window-controls { display: flex; gap: 0.5rem; } .ds-window-body { padding: 0.5rem; color: #cbc3dc; } .ds-window-control { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: #2b213b; color: #f7f4ff; box-shadow: 0 2px 6px #08051189; cursor: pointer; transition: transform 160ms ease-out, background 160ms ease-out; } .ds-window-control:hover { transform: translateY(-1px); background: #3a2e4d; } .ds-window-control:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Controle de janela",
+      "kind": "button",
+      "refersTo": "window-control",
+      "description": "Círculo cromado de 1.5rem com ícone lucide de 14px, usado para minimizar, maximizar/restaurar e fechar.",
+      "html": "<button type='button' class='ds-window-control' aria-label='Fechar'><svg viewBox='0 0 24 24' width='14' height='14' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'><path d='M18 6 6 18'/><path d='m6 6 12 12'/></svg></button>",
+      "css": ".ds-window-control { display: grid; place-items: center; width: 1.5rem; height: 1.5rem; padding: 0; border: 0; border-radius: 50%; background: #2b213b; color: #f7f4ff; box-shadow: 0 2px 6px #08051189; cursor: pointer; transition: transform 160ms ease-out, background 160ms ease-out; } .ds-window-control:hover { transform: translateY(-1px); background: #3a2e4d; } .ds-window-control:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; }"
+    },
+    {
+      "name": "Dock",
+      "kind": "nav",
+      "refersTo": "dock",
+      "description": "Bandeja de vidro fixa no rodapé com os aplicativos, indicador menta de janela aberta e ícones de 20px.",
+      "html": "<nav class='ds-dock' aria-label='Aplicativos'><div class='ds-dock-tray'><button type='button' class='ds-dock-icon' aria-label='Abrir perfil'><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2'/><circle cx='12' cy='7' r='4'/></svg></button><button type='button' class='ds-dock-icon' aria-label='Terminal' disabled><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><polyline points='4 17 10 11 4 5'/><line x1='12' x2='20' y1='19' y2='19'/></svg></button><button type='button' class='ds-dock-icon' aria-label='Chat' disabled><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M7.9 20A9 9 0 1 0 4 16.1L2 22Z'/></svg></button><button type='button' class='ds-dock-icon' aria-label='Lixeira' disabled><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M3 6h18'/><path d='M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6'/><path d='M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2'/><line x1='10' x2='10' y1='11' y2='17'/><line x1='14' x2='14' y1='11' y2='17'/></svg></button></div></nav>",
+      "css": ".ds-dock { display: flex; justify-content: center; } .ds-dock-tray { display: flex; gap: 0.75rem; padding: 0.5rem 1rem; background: #251a39d9; border-radius: 1.35rem; box-shadow: 0 14px 45px #08051290, inset 0 1px 0 #f5eaff12; } .ds-dock-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; border: 0; border-radius: 50%; background: #2b213b; color: #f7f4ff; box-shadow: 0 5px 12px #11082176, inset 0 1px 0 #ffffff33; cursor: pointer; transition: transform 160ms ease-out, box-shadow 160ms ease-out; } .ds-dock-icon:hover { transform: translateY(-1px); box-shadow: 0 10px 22px #11082199, inset 0 1px 0 #ffffff33; } .ds-dock-icon:focus-visible { outline: 2px solid #dcc7ff; outline-offset: 2px; } .ds-dock-icon[disabled] { opacity: 0.4; cursor: not-allowed; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Macintosh de Madrugada",
+    "overview": "O portfólio se comporta como uma área de trabalho violeta às duas da manhã: fundo profundo, janelas de vidro flutuando com sombra longa e uma dock discreta ao pé da tela. A referência é o Macintosh clássico reinterpretado com humor seco — nada de gradiente chamativo, brilho colorido ou borda decorativa. A luz vem da sombra, nunca do contorno.\n\nA personalidade é lúdica e retrô sem virar caricatura: a paleta é quase toda violeta e lavanda, com dois verdes de menta reservados para sinal e confirmação. O movimento é curto e contido — 160ms ease-out, elevação de 1px no hover — e some por completo para quem pede movimento reduzido. O acento lavanda é raro de propósito: foco, ícone ativo e chamada principal, nunca pano de fundo.",
+    "keyCharacteristics": [
+      "Área de trabalho violeta com janelas de vidro flutuantes e dock fixa.",
+      "Profundidade só por sombra: nenhuma superfície tem borda de 1px.",
+      "Acento lavanda em no máximo 10% da tela.",
+      "Ícones lucide com traço de 2px: 20px na dock e 14px nos controles de janela.",
+      "Hover expressivo com transição de 160ms, desligada em prefers-reduced-motion."
+    ],
+    "rules": [
+      {
+        "name": "A Regra do Acento Raro",
+        "body": "O acento lavanda ocupa no máximo 10% de qualquer tela. Ele marca foco, seleção e a ação principal; quando vira fundo de seção ou decoração, perde o poder de sinalizar.",
+        "section": "colors"
+      },
+      {
+        "name": "A Regra do Vidro sem Borda",
+        "body": "Nenhuma janela, dock ou cartão recebe borda de 1px. Se uma superfície precisa se separar de outra, a resposta é sombra, não contorno; `colors.line` só aparece em divisores internos.",
+        "section": "elevation"
+      },
+      {
+        "name": "A Regra do Foco Lavanda",
+        "body": "Todo elemento focável mostra anel de 2px na cor de acento, com 2px de afastamento. O foco nunca é removido nem substituído por mudança sutil de cor.",
+        "section": "components"
+      },
+      {
+        "name": "A Regra do Movimento Reduzido",
+        "body": "Toda transição e animação desliga em `prefers-reduced-motion: reduce`. O elemento aparece no estado final, sem movimento.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Profundidade com as sombras do tema; a janela sobe 1px no hover e a sombra cresce.",
+      "Anel de foco de 2px na cor de acento em todo elemento focável.",
+      "Acento lavanda em no máximo 10% da tela, reservado a foco, seleção e ação principal.",
+      "Ícones lucide com traço de 2px: 20px na dock, 14px nos controles de janela.",
+      "Texto de interface em pt-BR, direto e com humor seco, sem exclamação."
+    ],
+    "donts": [
+      "Não use borda de 1px como contorno de janela, dock ou cartão; `colors.line` é só divisor interno.",
+      "Não use gradiente chamativo nem brilho colorido como decoração.",
+      "Não troque ícones por emoji ou glifo de texto.",
+      "Não crie cor fora do tema: toda superfície, texto e acento vêm dos tokens.",
+      "Não anime sem a saída de `prefers-reduced-motion`."
+    ]
+  }
+}

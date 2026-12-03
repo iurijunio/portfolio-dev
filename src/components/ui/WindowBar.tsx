@@ -9,6 +9,7 @@ interface WindowBarProps {
   onExpand: () => void
   onClose: () => void
   isExpanded?: boolean
+  canMaximize?: boolean
 }
 
 const Bar = styled.div`

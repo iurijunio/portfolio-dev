@@ -1,61 +1,107 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import userEvent from '@testing-library/user-event'
+import type { ComponentProps } from 'react'
+import { describe, expect, it, vi } from 'vitest'
 
+import { profile } from '../../data/profile'
 import { ThemeProvider } from '../../theme/ThemeProvider'
 import { Profile } from './Profile'
 
+type ProfileProps = ComponentProps<typeof Profile>
+
+function renderProfile(overrides: Partial<ProfileProps> = {}) {
+  const props: ProfileProps = {
+    isOpen: true,
+    onClose: vi.fn(),
+    onMinimize: vi.fn(),
+    onToggleMaximize: vi.fn(),
+    ...overrides,
+  }
+
+  const view = render(<Profile {...props} />, { wrapper: ThemeProvider })
+
+  return { props, view }
+}
+
+function getWindow() {
+  return screen.getByRole('group', { name: 'Perfil' })
+}
+
 describe('Profile', () => {
-  it('shows the profile window on load', () => {
-    render(
-      <ThemeProvider>
-        <Profile />
-      </ThemeProvider>,
-    )
+  it('shows the profile window with the profile name', () => {
+    renderProfile()
 
-    expect(screen.getByRole('region', { name: 'Perfil' })).toBeInTheDocument()
-    expect(screen.getByText('Perfil', { selector: 'span' })).toBeInTheDocument()
+    expect(getWindow()).toBeInTheDocument()
+    expect(screen.getByText(profile.name)).toBeInTheDocument()
   })
 
-  it('closes the window when the Fechar button is clicked', () => {
-    render(
-      <ThemeProvider>
-        <Profile />
-      </ThemeProvider>,
-    )
+  it('calls onClose when the Fechar control is clicked', async () => {
+    const user = userEvent.setup()
+    const { props } = renderProfile()
 
-    fireEvent.click(screen.getByRole('button', { name: 'Fechar' }))
+    await user.click(screen.getByRole('button', { name: 'Fechar' }))
 
-    expect(screen.queryByRole('region', { name: 'Perfil' })).not.toBeInTheDocument()
+    expect(props.onClose).toHaveBeenCalledTimes(1)
   })
 
-  it('keeps the profile window at a fixed position', () => {
-    render(
-      <ThemeProvider>
-        <Profile />
-      </ThemeProvider>,
-    )
+  it('calls onMinimize when the Minimizar control is clicked', async () => {
+    const user = userEvent.setup()
+    const { props } = renderProfile()
 
-    expect(screen.getByRole('region', { name: 'Perfil' })).toHaveStyle({
-      position: 'fixed',
-      left: '32px',
-    })
+    await user.click(screen.getByRole('button', { name: 'Minimizar' }))
+
+    expect(props.onMinimize).toHaveBeenCalledTimes(1)
   })
 
-  it('limits the profile window width to the viewport', () => {
-    render(
-      <ThemeProvider>
-        <Profile />
-      </ThemeProvider>,
+  it('calls onToggleMaximize when the Expandir control is clicked', async () => {
+    const user = userEvent.setup()
+    const { props } = renderProfile()
+
+    await user.click(screen.getByRole('button', { name: 'Expandir' }))
+
+    expect(props.onToggleMaximize).toHaveBeenCalledTimes(1)
+  })
+
+  it('keeps the window mounted but hidden while minimized', () => {
+    renderProfile({ isMinimized: true })
+
+    expect(screen.getByRole('group', { name: 'Perfil', hidden: true })).toBeInTheDocument()
+  })
+
+  it('focuses the window title bar when it opens', () => {
+    const { view } = renderProfile({ isOpen: false })
+
+    expect(screen.queryByRole('group', { name: 'Perfil' })).not.toBeInTheDocument()
+
+    view.rerender(
+      <Profile isOpen onClose={vi.fn()} onMinimize={vi.fn()} onToggleMaximize={vi.fn()} />,
     )
 
-    const panel = screen.getByRole('region', { name: 'Perfil' })
-    const css = Array.from(document.querySelectorAll('style'))
-      .map((style) => style.textContent)
-      .join('')
-    const hasMaxWidth = Array.from(panel.classList).some((name) =>
-      new RegExp(`\\.${name}\\{[^}]*max-width:\\s*calc\\(100vw`).test(css),
+    expect(getWindow()).toHaveFocus()
+  })
+
+  it('focuses the window when it is restored from minimized', () => {
+    const { view } = renderProfile({ isMinimized: true })
+
+    view.rerender(
+      <Profile
+        isOpen
+        isMinimized={false}
+        onClose={vi.fn()}
+        onMinimize={vi.fn()}
+        onToggleMaximize={vi.fn()}
+      />,
     )
 
-    expect(hasMaxWidth).toBe(true)
+    expect(getWindow()).toHaveFocus()
+  })
+
+  it('moves the window with the arrow keys', () => {
+    const onMove = vi.fn()
+    renderProfile({ onMove })
+
+    fireEvent.keyDown(getWindow(), { key: 'ArrowRight' })
+
+    expect(onMove).toHaveBeenCalledWith(12, 0)
   })
 })

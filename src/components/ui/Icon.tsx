@@ -1,47 +1,49 @@
-import * as React from 'react'
+import type { SVGProps } from 'react'
+import {
+  Copy,
+  MessageCircle,
+  Minus,
+  Moon,
+  Square,
+  Sun,
+  Terminal,
+  Trash2,
+  User,
+  X,
+} from 'lucide-react'
 
-export const ICON_SYMBOLS = {
-  terminal: 'i-terminal',
-  user: 'i-user',
-  folder: 'i-folder',
-  mail: 'i-mail',
-  code: 'i-code',
-  chevron: 'i-chevron',
-  enter: 'i-enter',
-  github: 'i-github',
-  linkedin: 'i-linkedin',
-  grid: 'i-grid',
-  chat: 'i-chat',
-  replay: 'i-replay',
-  trash: 'i-trash',
-  globe: 'i-globe',
-  file: 'i-file',
-  sun: 'i-sun',
-  moon: 'i-moon',
-} as const satisfies Record<string, string>
+const ICONS = {
+  minimize: Minus,
+  maximize: Square,
+  restore: Copy,
+  close: X,
+  user: User,
+  terminal: Terminal,
+  chat: MessageCircle,
+  trash: Trash2,
+  sun: Sun,
+  moon: Moon,
+} as const
 
-export type IconName = keyof typeof ICON_SYMBOLS
+export type IconName = keyof typeof ICONS
 
-export interface IconProps extends React.SVGProps<SVGSVGElement> {
+export interface IconProps extends Omit<SVGProps<SVGSVGElement>, 'name'> {
   name: IconName
   size?: number
-  title?: string
 }
 
-export const Icon = React.forwardRef<SVGSVGElement, IconProps>(
-  ({ name, size = 24, title, ...props }, ref) => (
-    <svg
-      ref={ref}
+export function Icon({ name, size = 20, className, ...props }: IconProps) {
+  const Glyph = ICONS[name]
+
+  return (
+    <Glyph
       width={size}
       height={size}
-      aria-hidden={!title}
-      role={title ? 'img' : undefined}
+      strokeWidth={2}
+      className={className}
+      aria-hidden="true"
+      focusable="false"
       {...props}
-    >
-      {title && <title>{title}</title>}
-      <use href={`#${ICON_SYMBOLS[name]}`} />
-    </svg>
-  ),
-)
-
-Icon.displayName = 'Icon'
+    />
+  )
+}
